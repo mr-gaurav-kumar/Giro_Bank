@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="frontend/src/assets/brand/logo-light.png" alt="GIRO Bank logo" width="320">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/src/assets/brand/logo-light.png">
+    <img src="frontend/src/assets/brand/logo-dark.png" alt="GIRO Bank logo" width="320">
+  </picture>
 </p>
 
 <p align="center">
