@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="frontend/src/assets/brand/logo-light.png" alt="GIRO Bank logo" width="320">
+</p>
+
+<p align="center">
+  <a href="https://giro-bank.onrender.com"><b>🔗 Live Demo: https://giro-bank.onrender.com</b></a><br>
+  <sub>Hosted on Render's free plan: the first visit can take about 50 seconds while the server wakes up.</sub>
+</p>
+
+> **Demo logins** (Staff login page): Manager `manager@giro.com` / `manager@123` · Employee (Cashier) `priya@giro.com` / `priya@123`. Customers can register themselves.
+
 # GIROBANK - Modern Banking Application
 
 A comprehensive, full-stack banking application built with Vue.js (Frontend) and Flask (Backend), featuring AI-powered banking assistance, multi-role support (Customer, Employee, Manager), and modern UI/UX.
