@@ -1,0 +1,64 @@
+/* =====================================================================
+   Sidebar open / close for the customer pages (Dashboard, Payments, ...).
+   State lives on <html>: .gb-sb-collapsed (desktop icon rail) and
+   .gb-sb-open (mobile slide-in). See composables/useSidebar.js.
+   The staff portal (StaffShell.vue) has its own matching styles.
+   ===================================================================== */
+
+.sidebar { transition: width .25s ease, transform .25s ease; }
+.sidebar ~ div[style*="margin-left"] { transition: margin-left .25s ease; }
+
+/* Toggle button: a round tab on the sidebar's right edge */
+.gb-sb-toggle {
+  position: fixed; top: 26px; left: 266px; z-index: 1100;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; padding: 0;
+  background: #fff; color: #0b1f3a; border: 1px solid #d6e2f3;
+  box-shadow: 0 4px 12px rgba(11, 31, 58, .12);
+  transition: left .25s ease, color .15s, border-color .15s, transform .15s;
+  cursor: pointer;
+}
+.gb-sb-toggle:hover { color: #0a5cff; border-color: #1ea7ff; transform: scale(1.06); }
+.gb-sb-ico-mobile { display: none; }
+[data-theme="dark"] .gb-sb-toggle { background: #13294b; color: #e2e8f0; border-color: rgba(255,255,255,.15); }
+
+/* ---------- Desktop: collapsed icon rail ---------- */
+@media (min-width: 992px) {
+  html.gb-sb-collapsed .gb-sb-toggle { left: 64px; }
+  html.gb-sb-collapsed .sidebar { width: 78px !important; overflow-x: hidden; }
+  html.gb-sb-collapsed .sidebar ~ div[style*="margin-left"] { margin-left: 78px !important; }
+
+  html.gb-sb-collapsed .sidebar .p-4 { padding: 18px 10px !important; }
+  html.gb-sb-collapsed .sidebar .px-3 { padding-left: 10px !important; padding-right: 10px !important; }
+  html.gb-sb-collapsed .sidebar .p-3 { padding: 10px !important; }
+  html.gb-sb-collapsed .sidebar .gb-sidebar-sub,
+  html.gb-sb-collapsed .sidebar p.text-uppercase,
+  html.gb-sb-collapsed .sidebar h6,
+  html.gb-sb-collapsed .sidebar .user-profile > .overflow-hidden,
+  html.gb-sb-collapsed .sidebar button span { display: none !important; }
+  html.gb-sb-collapsed .sidebar .user-profile { justify-content: center; padding: 8px !important; }
+  html.gb-sb-collapsed .sidebar .btn,
+  html.gb-sb-collapsed .sidebar .logout-btn { justify-content: center !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html.gb-sb-collapsed .sidebar .mb-4 { margin-bottom: 14px !important; }
+  html.gb-sb-collapsed .sidebar img.gb-sidebar-logo {
+    content: url('./brand/logo-mark.png'); height: 34px; width: auto; margin: 0 auto;
+  }
+  html.gb-sb-collapsed .sidebar .d-flex.align-items-center.gap-3.mb-4 { justify-content: center; }
+}
+
+/* ---------- Mobile / tablet: slide-in menu ---------- */
+@media (max-width: 991.98px) {
+  .sidebar { transform: translateX(-100%); width: 280px !important; box-shadow: none; }
+  html.gb-sb-open .sidebar { transform: none; box-shadow: 0 0 60px rgba(5, 11, 24, .35) !important; z-index: 1090 !important; }
+  .sidebar ~ div[style*="margin-left"] { margin-left: 0 !important; }
+  .sidebar ~ div header.sticky-top { padding-left: 64px !important; }
+
+  .gb-sb-toggle { top: 14px; left: 14px; width: 38px; height: 38px; border-radius: 11px; }
+  html.gb-sb-open .gb-sb-toggle { left: 236px; }
+  .gb-sb-ico-mobile { display: block; }
+  .gb-sb-ico-desktop { display: none; }
+  .gb-sb-scrim { position: fixed; inset: 0; z-index: 1080; background: rgba(5, 11, 24, .45); }
+}
+
+/* The GIRO Bank logo is a link back to the dashboard */
+.sidebar img.gb-sidebar-logo { cursor: pointer; }

@@ -1,0 +1,42 @@
+# ---- Secrets (never push) ----
+.env
+*.env
+!.env.example
+
+# ---- Python ----
+__pycache__/
+*.pyc
+venv/
+.venv/
+myenv/
+
+# ---- Databases ----
+*.db
+*.sqlite
+*.sqlite3
+backend/instance/
+
+# ---- User uploads (KYC documents, profile photos) ----
+backend/uploads/kyc/*
+backend/uploads/avatars/*
+!backend/uploads/kyc/.gitkeep
+!backend/uploads/avatars/.gitkeep
+
+# ---- AI model (4 GB, download separately) ----
+backend/models/
+*.gguf
+
+# ---- Node / Vue ----
+node_modules/
+frontend/dist/
+
+# ---- Local backups and archives ----
+_backup_*/
+*.rar
+*.zip
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

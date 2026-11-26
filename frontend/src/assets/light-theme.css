@@ -1,0 +1,103 @@
+/* =====================================================================
+   GIRO Bank LIGHT THEME (white, premium)
+   Loaded last from main.js. Remove that one import line to go back to
+   the dark navy look. The in-app "Dark mode" toggle still works: every
+   rule here is skipped when <html data-theme="dark">.
+   ===================================================================== */
+
+/* ---------- Logo swap: dark-text wordmark on white, white one in dark mode ---------- */
+[data-theme="dark"] img.gb-sidebar-logo,
+[data-theme="dark"] img.gb-auth-logo,
+[data-theme="dark"] img.gb-auth-brand-logo { content: url('./brand/logo-light.png'); }
+
+/* ---------- Sidebars (customer pages + legacy manager page) ---------- */
+html:not([data-theme="dark"]) .sidebar {
+  background: #f6f9ff !important;
+  border-right: 1px solid #e6eaf2 !important;
+  box-shadow: 4px 0 24px rgba(11, 31, 58, .04) !important;
+}
+html:not([data-theme="dark"]) .sidebar .text-white { color: #0b1f3a !important; }
+html:not([data-theme="dark"]) .sidebar .text-white-50 { color: #64748b !important; }
+html:not([data-theme="dark"]) .sidebar .user-profile {
+  background: #eaf2fd !important; border: 1px solid #dbe7f7;
+}
+html:not([data-theme="dark"]) .sidebar .user-profile h6 { color: #0b1f3a !important; }
+html:not([data-theme="dark"]) .sidebar .btn:not(.bg-primary):not(.logout-btn):hover {
+  background: #f1f6ff !important; color: #0a5cff !important;
+}
+html:not([data-theme="dark"]) .sidebar .btn.bg-primary,
+html:not([data-theme="dark"]) .sidebar .nav-link.active,
+html:not([data-theme="dark"]) .sidebar .active {
+  background: linear-gradient(90deg, rgba(30, 167, 255, .14) 0%, rgba(30, 167, 255, .03) 100%) !important;
+  color: #0a5cff !important;
+  box-shadow: inset 3px 0 0 #1ea7ff !important;
+}
+html:not([data-theme="dark"]) .sidebar .border-secondary { border-color: #e6eaf2 !important; }
+html:not([data-theme="dark"]) .sidebar .hover-text-white:hover { color: #0a5cff !important; }
+
+/* ---------- Auth pages (login / register split) ---------- */
+html:not([data-theme="dark"]) .gb-auth-split { background: #eef4fc; }
+html:not([data-theme="dark"]) .gb-auth-brand {
+  color: #0b1f3a;
+  background:
+    radial-gradient(700px 400px at 100% 0%, rgba(30, 167, 255, .16), transparent 60%),
+    radial-gradient(600px 400px at 0% 100%, rgba(10, 92, 255, .08), transparent 60%),
+    linear-gradient(160deg, #f5f9ff 0%, #eaf3ff 100%);
+  border-right: 1px solid #e6eaf2;
+}
+html:not([data-theme="dark"]) .gb-auth-brand-glow { opacity: .12; }
+html:not([data-theme="dark"]) .gb-auth-brand-copy h2 { color: #0b1f3a; }
+html:not([data-theme="dark"]) .gb-auth-brand-copy p { color: #475569; }
+html:not([data-theme="dark"]) .gb-auth-brand-img { border-color: rgba(30, 167, 255, .25); box-shadow: 0 20px 50px rgba(10, 92, 255, .18); }
+html:not([data-theme="dark"]) .gb-auth-points li { color: #22324a; }
+html:not([data-theme="dark"]) .gb-auth-points li::before { background: rgba(30, 167, 255, .14); color: #0a84ff; }
+html:not([data-theme="dark"]) .gb-auth-brand-foot { color: #64748b; }
+html:not([data-theme="dark"]) .gb-auth-card { box-shadow: 0 24px 60px rgba(11, 31, 58, .07), 0 2px 6px rgba(11, 31, 58, .04); }
+
+/* Centered auth cards (Verify OTP, KYC upload/OTP, etc.) */
+html:not([data-theme="dark"]) .gb-auth-bg {
+  background:
+    radial-gradient(1000px 520px at 85% -10%, rgba(30, 167, 255, .14), transparent 60%),
+    radial-gradient(800px 480px at -10% 110%, rgba(10, 92, 255, .07), transparent 60%),
+    linear-gradient(180deg, #e9f2fe 0%, #eef4fc 100%) !important;
+}
+html:not([data-theme="dark"]) .card-header.bg-primary {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e6eaf2 !important;
+  box-shadow: inset 0 3px 0 #1ea7ff;
+}
+html:not([data-theme="dark"]) .card-header.bg-primary,
+html:not([data-theme="dark"]) .card-header.bg-primary .text-white,
+html:not([data-theme="dark"]) .card-header.bg-primary h1,
+html:not([data-theme="dark"]) .card-header.bg-primary h2,
+html:not([data-theme="dark"]) .card-header.bg-primary h3,
+html:not([data-theme="dark"]) .card-header.bg-primary h4,
+html:not([data-theme="dark"]) .card-header.bg-primary h5,
+html:not([data-theme="dark"]) .card-header.bg-primary p,
+html:not([data-theme="dark"]) .card-header.bg-primary small { color: #0b1f3a !important; }
+html:not([data-theme="dark"]) .card-header.bg-primary .opacity-75,
+html:not([data-theme="dark"]) .card-header.bg-primary small { color: #64748b !important; opacity: 1 !important; }
+html:not([data-theme="dark"]) .card-header.bg-primary .btn-close-white { filter: none; }
+
+/* ---------- Balance card: bright blue instead of navy ---------- */
+html:not([data-theme="dark"]) div.card.credit-card.bg-primary:not(.btn) {
+  background:
+    radial-gradient(500px 260px at 100% 0%, rgba(143, 227, 255, .55), transparent 60%),
+    radial-gradient(400px 240px at 0% 100%, rgba(10, 70, 230, .55), transparent 60%),
+    linear-gradient(135deg, #0a5cff 0%, #1e8bff 55%, #1ea7ff 100%) !important;
+  border: 0 !important;
+  box-shadow: 0 24px 50px rgba(10, 92, 255, .28) !important;
+}
+
+/* ---------- Legacy dark modal headers / sticky headers ---------- */
+html:not([data-theme="dark"]) header.sticky-top.bg-white { box-shadow: 0 1px 0 #e6eaf2 !important; }
+
+/* ---------- Soft blue page background everywhere (cards stay white) ---------- */
+html:not([data-theme="dark"]) body,
+html:not([data-theme="dark"]) #app { background: #eef4fc !important; }
+html:not([data-theme="dark"]) .bg-light { background-color: #eef4fc !important; }
+html:not([data-theme="dark"]) .min-vh-100.bg-light,
+html:not([data-theme="dark"]) .gb-auth-main { background-color: #eef4fc !important; }
+html:not([data-theme="dark"]) header.sticky-top.bg-white { background: rgba(238, 244, 252, .88) !important; }
+html:not([data-theme="dark"]) .card,
+html:not([data-theme="dark"]) .gb-auth-card { border-color: #dfe8f5; }
