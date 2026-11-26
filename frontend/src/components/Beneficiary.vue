@@ -319,7 +319,7 @@ const handleLogout = () => {
 
 const fetchBeneficiaries = async () => {
   try {
-    const res = await axios.get(`http://127.0.0.1:5000/customer/beneficiaries/${customerId.value}`)
+    const res = await axios.get(`${process.env.VUE_APP_API_URL || ""}/customer/beneficiaries/${customerId.value}`)
     beneficiaries.value = res.data
   } catch (err) {
     console.error("Error fetching beneficiaries:", err)
@@ -328,7 +328,7 @@ const fetchBeneficiaries = async () => {
 
 const addBeneficiary = async () => {
   try {
-    const res = await axios.post("http://127.0.0.1:5000/customer/add-beneficiary", {
+    const res = await axios.post((process.env.VUE_APP_API_URL || "") + "/customer/add-beneficiary", {
       customer_id: customerId.value,
       ...beneficiary.value,
     })
@@ -344,7 +344,7 @@ const addBeneficiary = async () => {
 
 const verifyBeneficiaryOtp = async () => {
   try {
-    await axios.post("http://127.0.0.1:5000/customer/verify-beneficiary-otp", {
+    await axios.post((process.env.VUE_APP_API_URL || "") + "/customer/verify-beneficiary-otp", {
       customer_id: customerId.value,
       account_number: pendingBeneficiaryAcc.value,
       otp: otp.value,

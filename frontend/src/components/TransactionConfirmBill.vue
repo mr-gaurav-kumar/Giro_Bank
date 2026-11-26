@@ -78,19 +78,19 @@ export default {
       let url = "";
       switch (this.sessionData.type) {
         case "pay-bill":
-          url = "http://127.0.0.1:5000/customer/confirm-pay-bill";
+          url = (process.env.VUE_APP_API_URL || "") + "/customer/confirm-pay-bill";
           payload.bill_type = this.sessionData.bill_type;
           payload.biller = this.sessionData.biller;
           payload.bill_account = this.sessionData.bill_account;
           break;
         case "recharge":
-          url = "http://127.0.0.1:5000/customer/confirm-recharge";
+          url = (process.env.VUE_APP_API_URL || "") + "/customer/confirm-recharge";
           payload.recharge_type = this.sessionData.recharge_type;
           payload.operator = this.sessionData.operator;
           payload.number = this.sessionData.number;
           break;
         case "fastag":
-          url = "http://127.0.0.1:5000/customer/confirm-fastag";
+          url = (process.env.VUE_APP_API_URL || "") + "/customer/confirm-fastag";
           payload.vehicle_number = this.sessionData.vehicle_number;
           payload.tag_id = this.sessionData.tag_id;
           break;

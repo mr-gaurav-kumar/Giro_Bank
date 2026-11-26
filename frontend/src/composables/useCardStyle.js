@@ -11,7 +11,7 @@ export async function loadCardStyle(force = false) {
   if (!id) return cardStyle;
   if (cardStyle.ready && cardStyle.forId === id && !force) return cardStyle;
   try {
-    const { data } = await axios.get(`http://127.0.0.1:5000/customer/card-style/${id}`);
+    const { data } = await axios.get(`${process.env.VUE_APP_API_URL || ""}/customer/card-style/${id}`);
     cardStyle.accent = /^#[0-9a-f]{6}$/i.test(data.accent || "") ? data.accent : DEFAULT_ACCENT;
     cardStyle.dots = Math.min(3, Math.max(1, Number(data.dots) || 1));
     cardStyle.ready = true;

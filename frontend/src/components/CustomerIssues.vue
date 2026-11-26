@@ -164,7 +164,7 @@ const formatDate = (dateString) => {
 const fetchIssues = async () => {
   try {
     loadingIssues.value = true;
-    const res = await fetch("http://127.0.0.1:5000/api/issue/get");
+    const res = await fetch((process.env.VUE_APP_API_URL || "") + "/api/issue/get");
     if (!res.ok) throw new Error("Failed to load issues");
     const data = await res.json();
     // Add emailSent property to track if email has been sent
@@ -188,7 +188,7 @@ const analyzeIssue = async (issueId) => {
 
   try {
     const res = await fetch(
-      `http://127.0.0.1:5000/api/employee/draft-dispute/${issueId}`
+      `${process.env.VUE_APP_API_URL || ""}/api/employee/draft-dispute/${issueId}`
     );
     
     if (!res.ok) {
@@ -231,7 +231,7 @@ const sendEmailToCustomer = async (issueId) => {
     if (!issue) throw new Error("Issue not found");
 
     const res = await fetch(
-      `http://127.0.0.1:5000/api/employee/send-dispute-email/${issueId}`,
+      `${process.env.VUE_APP_API_URL || ""}/api/employee/send-dispute-email/${issueId}`,
       {
         method: "POST",
         headers: {

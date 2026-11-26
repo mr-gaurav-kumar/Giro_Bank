@@ -149,7 +149,7 @@ import {
   ClipboardCheck, User, CalendarDays, Check,
 } from "lucide-vue-next";
 
-const BASE = "http://127.0.0.1:5000";
+const BASE = (process.env.VUE_APP_API_URL || "");
 const employeeId = localStorage.getItem("employee_id");
 const employeeName = localStorage.getItem("employee_name") || "Employee";
 

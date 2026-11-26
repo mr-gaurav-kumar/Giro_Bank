@@ -43,6 +43,34 @@ CORS(app, resources={r"/*": {
     "supports_credentials": False
 }})
 
+# ---- Deployed website: the built Vue frontend (frontend/dist) is served by this same Flask app ----
+# Locally nothing changes (no dist folder -> this is skipped and you use `npm run serve` on :8080).
+FRONTEND_DIST = os.path.abspath(os.getenv("FRONTEND_DIST") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend", "dist"))
+# First part of the address of every page in the Vue router
+FRONTEND_PAGES = {"", "login", "register", "staff", "verify", "forgot", "reset", "dashboard", "transfer",
+                  "beneficiary", "history", "kyc-upload", "kyc-otp", "chatbot", "payments", "profile", "disputes",
+                  "transaction-confirm", "transaction-confirm-bill", "manager", "manager-dashboard", "employee-dashboard"}
+
+
+@app.before_request
+def serve_frontend():
+    if request.method != "GET" or not os.path.isfile(os.path.join(FRONTEND_DIST, "index.html")):
+        return None
+    path = request.path
+    rel = path.lstrip("/")
+    # Built files: /js/..., /css/..., /img/..., /favicon.ico, ...
+    if rel and not path.startswith("/static/"):
+        full = os.path.abspath(os.path.join(FRONTEND_DIST, rel))
+        if full.startswith(FRONTEND_DIST + os.sep) and os.path.isfile(full):
+            return send_from_directory(FRONTEND_DIST, rel)
+    # A page opened in the browser (or refreshed): give the Vue app, it shows the right page
+    first = rel.split("/", 1)[0]
+    is_page = first in FRONTEND_PAGES and not path.startswith(("/profile/kyc_docs", "/manager/"))
+    if is_page and "text/html" in request.headers.get("Accept", ""):
+        return send_from_directory(FRONTEND_DIST, "index.html")
+    return None
+
+
 # Login token + permission check on every API call (see security.py)
 install_security(app, db, (Customer, Bank_employee, Bank_manager, KYC))
 

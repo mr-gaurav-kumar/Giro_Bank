@@ -39,7 +39,7 @@ const headers = [
 ];
 
 const fileUrl = (filename) => {
-  return `http://localhost:5000/uploads/${filename}`;
+  return `${process.env.VUE_APP_API_URL || ""}/uploads/${filename}`;
 };
 
 const loadKYC = async () => {
@@ -131,16 +131,16 @@ export default {
 
   methods: {
     loadPending() {
-      axios.get("http://localhost:5000/manager/kyc/pending")
+      axios.get((process.env.VUE_APP_API_URL || "") + "/manager/kyc/pending")
         .then(res => this.pendingKyc = res.data);
     },
 
     docUrl(fileName) {
-      return `http://localhost:5000/kyc_docs/${fileName}`;
+      return `${process.env.VUE_APP_API_URL || ""}/kyc_docs/${fileName}`;
     },
 
     approve(id) {
-      axios.post(`http://localhost:5000/manager/kyc/approve/${id}`)
+      axios.post(`${process.env.VUE_APP_API_URL || ""}/manager/kyc/approve/${id}`)
         .then(() => this.loadPending());
     },
 
@@ -150,7 +150,7 @@ export default {
     },
 
     confirmReject() {
-      axios.post(`http://localhost:5000/manager/kyc/reject/${this.rejectId}`, {
+      axios.post(`${process.env.VUE_APP_API_URL || ""}/manager/kyc/reject/${this.rejectId}`, {
         comment: this.rejectionComment
       }).then(() => {
         this.rejectDialog = false;

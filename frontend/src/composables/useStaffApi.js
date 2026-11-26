@@ -1,6 +1,6 @@
 import { reactive } from "vue";
 
-export const API_BASE = "http://127.0.0.1:5000";
+export const API_BASE = (process.env.VUE_APP_API_URL || "");
 
 // Small fetch helper: returns parsed JSON, throws Error(message) on failure.
 export async function staffApi(path, { method = "GET", body } = {}) {

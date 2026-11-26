@@ -332,7 +332,7 @@ const selectedKyc = ref(null);
 const isAnalyzing = ref(false);
 const isProcessing = ref(false);
 const actionMessage = ref({ type: '', text: '' });
-const BASE = 'http://127.0.0.1:5000';
+const BASE = (process.env.VUE_APP_API_URL || "");
 
 const formatDate = (dateString) => {
   if (!dateString) return 'N/A';

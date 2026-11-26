@@ -3,7 +3,7 @@
 import { reactive } from "vue";
 import { getToken } from "@/services/auth";
 
-const API = "http://127.0.0.1:5000";
+const API = (process.env.VUE_APP_API_URL || "");
 export const MAX_PHOTO_MB = 2;
 export const avatar = reactive({ url: "", busy: false, token: "" });
 

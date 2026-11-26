@@ -884,13 +884,13 @@ export default {
     async fetchBalance() {
       try {
         const res = await axios.get(
-          `http://127.0.0.1:5000/customer/balance/${this.customerId}`
+          `${process.env.VUE_APP_API_URL || ""}/customer/balance/${this.customerId}`
         );
         this.balance = res.data.balance;
         // Fetch account number from profile if not already set
         if (!this.accountNumber) {
           try {
-            const profileRes = await axios.get(`http://127.0.0.1:5000/customer/profile/${this.customerId}`);
+            const profileRes = await axios.get(`${process.env.VUE_APP_API_URL || ""}/customer/profile/${this.customerId}`);
             if (profileRes.data && profileRes.data.account && profileRes.data.account.account_number) {
               this.accountNumber = profileRes.data.account.account_number;
             }
@@ -905,7 +905,7 @@ export default {
     async fetchMiniStatement() {
       try {
         const res = await axios.get(
-          `http://127.0.0.1:5000/customer/mini-statement/${this.customerId}`
+          `${process.env.VUE_APP_API_URL || ""}/customer/mini-statement/${this.customerId}`
         );
         this.transactions = res.data;
       } catch (err) {
@@ -921,7 +921,7 @@ export default {
     },
     async fetchMyUpi() {
       try {
-        const res = await axios.get(`http://127.0.0.1:5000/customer/upi/${this.customerId}`);
+        const res = await axios.get(`${process.env.VUE_APP_API_URL || ""}/customer/upi/${this.customerId}`);
         this.myUpi = res.data.upi_id || "";
       } catch (err) { this.myUpi = ""; }
     },
@@ -931,7 +931,7 @@ export default {
       this.spendingLoading = this.spendingCategories.length === 0;
       try {
         const res = await axios.get(
-          `http://127.0.0.1:5000/customer/spending-categories/${this.customerId}`,
+          `${process.env.VUE_APP_API_URL || ""}/customer/spending-categories/${this.customerId}`,
           { params: { period: this.spendingPeriod } }
         );
         this.spendingCategories = (res.data.categories || []).map((cat, index) => ({
@@ -992,7 +992,7 @@ export default {
         const filename = `transactions_${filterNames[timeFilter] || 'lifetime'}.csv`;
         
         const res = await axios.get(
-          `http://127.0.0.1:5000/customer/transactions/${this.customerId}?format=csv&time_filter=${timeFilter}`,
+          `${process.env.VUE_APP_API_URL || ""}/customer/transactions/${this.customerId}?format=csv&time_filter=${timeFilter}`,
           { responseType: "blob" }
         );
         const url = window.URL.createObjectURL(new Blob([res.data]));
@@ -1034,7 +1034,7 @@ export default {
     async downloadPDF() {
       try {
         const res = await axios.get(
-          `http://127.0.0.1:5000/customer/transactions/${this.customerId}?format=pdf`,
+          `${process.env.VUE_APP_API_URL || ""}/customer/transactions/${this.customerId}?format=pdf`,
           { responseType: "blob" }
         );
         const url = window.URL.createObjectURL(new Blob([res.data]));
@@ -1076,7 +1076,7 @@ export default {
     async fetchBeneficiaries() {
       try {
         const res = await axios.get(
-          `http://127.0.0.1:5000/customer/beneficiaries/${this.customerId}`
+          `${process.env.VUE_APP_API_URL || ""}/customer/beneficiaries/${this.customerId}`
         );
         this.beneficiaries = res.data;
       } catch (err) {
@@ -1095,7 +1095,7 @@ export default {
         : this.transfer.beneficiary_account.account_number;
 
       try {
-        const res = await axios.post('http://127.0.0.1:5000/customer/initiate-transfer', {
+        const res = await axios.post((process.env.VUE_APP_API_URL || "") + '/customer/initiate-transfer', {
           customer_id: this.customerId,
           amount: parseFloat(this.transfer.amount),
           beneficiary_account: accountNumber,
@@ -1127,7 +1127,7 @@ export default {
       this.isDownloadingPDF = true;
       this.downloadSuccessMessage = null;
       try {
-        const res = await axios.get(`http://127.0.0.1:5000/customer/transactions/${this.customerId}`, {
+        const res = await axios.get(`${process.env.VUE_APP_API_URL || ""}/customer/transactions/${this.customerId}`, {
           params: { format: 'pdf', time_filter: this.historyPeriod },
           responseType: 'blob'
         });
@@ -1155,7 +1155,7 @@ export default {
     async fetchAllTransactions() {
       try {
         const res = await axios.get(
-          `http://127.0.0.1:5000/customer/transactions/${this.customerId}`
+          `${process.env.VUE_APP_API_URL || ""}/customer/transactions/${this.customerId}`
         );
         this.transactions = res.data;
       } catch (err) {

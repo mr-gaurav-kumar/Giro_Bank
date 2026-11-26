@@ -1,0 +1,16 @@
+**/node_modules
+**/venv
+**/.venv
+**/myenv
+**/__pycache__
+**/_backup_*
+**/.env
+**/*.db
+backend/instance
+backend/uploads/kyc/*
+backend/uploads/avatars/*
+backend/models
+frontend/dist
+.git
+*.zip
+*.rar

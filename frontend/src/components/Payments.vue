@@ -767,7 +767,7 @@ export default {
     },
     async fetchBillOptions() {
       try {
-        const res = await axios.get("http://127.0.0.1:5000/customer/bill-options");
+        const res = await axios.get((process.env.VUE_APP_API_URL || "") + "/customer/bill-options");
         this.billOptions = res.data;
       } catch (err) {
         console.error("Error loading bill options:", err);
@@ -799,7 +799,7 @@ export default {
       this.plansLoading = true;
       this.plansError = "";
       try {
-        const res = await axios.get("http://127.0.0.1:5000/customer/recharge-plans", {
+        const res = await axios.get((process.env.VUE_APP_API_URL || "") + "/customer/recharge-plans", {
           params: { type: this.rechargeData.recharge_type, operator: this.rechargeData.operator },
         });
         this.plans = (res.data && res.data.plans) || {};
@@ -990,7 +990,7 @@ export default {
       
       try {
         // Step 1: Initiate Bill Payment
-        const res = await axios.post("http://127.0.0.1:5000/customer/initiate-pay-bill", {
+        const res = await axios.post((process.env.VUE_APP_API_URL || "") + "/customer/initiate-pay-bill", {
           customer_id: this.customerId,
           bill_type: this.bill.bill_type,
           biller: this.bill.biller,
@@ -1032,7 +1032,7 @@ export default {
 
       try {
         // Step 1: Initiate Recharge
-        const res = await axios.post("http://127.0.0.1:5000/customer/initiate-recharge", {
+        const res = await axios.post((process.env.VUE_APP_API_URL || "") + "/customer/initiate-recharge", {
           customer_id: this.customerId,
           recharge_type: this.rechargeData.recharge_type,
           operator: this.rechargeData.operator,
@@ -1072,7 +1072,7 @@ export default {
 
       try {
         // Step 1: Initiate FASTag Top-up
-        const res = await axios.post("http://127.0.0.1:5000/customer/initiate-fastag", {
+        const res = await axios.post((process.env.VUE_APP_API_URL || "") + "/customer/initiate-fastag", {
           customer_id: this.customerId,
           vehicle_number: this.fastag.vehicle_number,
           tag_id: this.fastag.tag_id,
@@ -1138,20 +1138,20 @@ export default {
       let url = "";
       switch (this.otpModalData.type) {
         case "pay-bill":
-          url = "http://127.0.0.1:5000/customer/confirm-pay-bill";
+          url = (process.env.VUE_APP_API_URL || "") + "/customer/confirm-pay-bill";
           payload.bill_type = this.otpModalData.bill_type;
           payload.biller = this.otpModalData.biller;
           payload.bill_account = this.otpModalData.bill_account;
           break;
         case "recharge":
-          url = "http://127.0.0.1:5000/customer/confirm-recharge";
+          url = (process.env.VUE_APP_API_URL || "") + "/customer/confirm-recharge";
           payload.recharge_type = this.otpModalData.recharge_type;
           payload.operator = this.otpModalData.operator;
           payload.number = this.otpModalData.number;
           payload.plan = this.otpModalData.plan || "";
           break;
         case "fastag":
-          url = "http://127.0.0.1:5000/customer/confirm-fastag";
+          url = (process.env.VUE_APP_API_URL || "") + "/customer/confirm-fastag";
           payload.vehicle_number = this.otpModalData.vehicle_number;
           payload.tag_id = this.otpModalData.tag_id;
           break;

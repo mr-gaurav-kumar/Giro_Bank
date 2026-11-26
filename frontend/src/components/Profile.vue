@@ -486,7 +486,7 @@ export default {
       this.$router.push("/");
     },
     fileUrl(path) {
-      return withToken(`http://127.0.0.1:5000/profile/kyc_docs/${encodeURIComponent(path)}`);
+      return withToken(`${process.env.VUE_APP_API_URL || ""}/profile/kyc_docs/${encodeURIComponent(path)}`);
     },
     kycStatusClass(status) {
       const classes = {
@@ -519,7 +519,7 @@ export default {
     async loadProfile() {
       try {
         const id = this.$route.params.customer_id || this.customerId;
-        const res = await axios.get(`http://127.0.0.1:5000/customer/profile/${id}`);
+        const res = await axios.get(`${process.env.VUE_APP_API_URL || ""}/customer/profile/${id}`);
         this.profile = res.data;
       } catch (err) {
         this.error = "Unable to load profile.";

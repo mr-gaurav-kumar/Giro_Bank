@@ -86,7 +86,7 @@ export default {
       try {
         this.resendDisabled = true;
         // Call initiate-transfer again to generate a new OTP (it will create a new OTPVerification row)
-        const res = await axios.post("http://127.0.0.1:5000/customer/initiate-transfer", {
+        const res = await axios.post((process.env.VUE_APP_API_URL || "") + "/customer/initiate-transfer", {
           customer_id: this.customer_id,
           amount: this.amount,
           beneficiary_account: this.beneficiary_account,
@@ -108,7 +108,7 @@ export default {
       }
 
       try {
-        const res = await axios.post("http://127.0.0.1:5000/customer/confirm-transfer", {
+        const res = await axios.post((process.env.VUE_APP_API_URL || "") + "/customer/confirm-transfer", {
           session_id: this.session_id,
           otp: this.otp,
           transaction_password: this.transaction_password,

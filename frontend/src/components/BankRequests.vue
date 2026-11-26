@@ -46,7 +46,7 @@ onMounted(async () => {
   const id = localStorage.getItem("customer_id");
   if (!id) return;
   try {
-    const res = await fetch(`http://127.0.0.1:5000/api/customer/${id}/remarks`);
+    const res = await fetch(`${process.env.VUE_APP_API_URL || ""}/api/customer/${id}/remarks`);
     if (res.ok) remarks.value = await res.json();
   } catch (e) {
     /* no banner if the backend is down */

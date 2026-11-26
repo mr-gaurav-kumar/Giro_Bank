@@ -1,0 +1,19 @@
+# Render Blueprint: New > Blueprint > pick this repo. Free plan.
+services:
+  - type: web
+    name: giro-bank
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: GIRO_DEMO_DATA
+        value: "1"
+      # Emails/OTP: Render free blocks Gmail SMTP, so emails go through Brevo's API.
+      - key: BREVO_API_KEY
+        sync: false
+      - key: EMAIL_USER
+        sync: false

@@ -185,7 +185,7 @@ import {
 
 Chart.register(...registerables);
 
-const BASE = "http://127.0.0.1:5000";
+const BASE = (process.env.VUE_APP_API_URL || "");
 const managerName = localStorage.getItem("manager_name") || "Manager";
 const firstName = managerName.split(" ")[0];
 const greeting = (() => {

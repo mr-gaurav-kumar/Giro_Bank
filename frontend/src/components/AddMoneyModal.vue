@@ -66,7 +66,7 @@ import { ref } from "vue";
 import axios from "axios";
 import { X, PlusCircle, Hourglass, Loader2, Banknote, FileCheck, Landmark, ScrollText } from "lucide-vue-next";
 
-const API = "http://127.0.0.1:5000";
+const API = (process.env.VUE_APP_API_URL || "");
 const customerId = Number(localStorage.getItem("customer_id"));
 const open = ref(false);
 const modes = ref(["Cash deposit at branch", "Cheque deposit", "Transfer from another bank (NEFT/IMPS/RTGS)", "Demand draft"]);

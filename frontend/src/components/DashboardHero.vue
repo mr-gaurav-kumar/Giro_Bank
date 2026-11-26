@@ -144,7 +144,7 @@ import { cardStyle } from "@/composables/useCardStyle";
 import { scanVideoFrame, scanImageFile, parseUpi } from "@/utils/qrScan";
 
 const emit = defineEmits(["paid"]);
-const API = "http://127.0.0.1:5000";
+const API = (process.env.VUE_APP_API_URL || "");
 const customerId = Number(localStorage.getItem("customer_id"));
 const name = ref(localStorage.getItem("customer_name") || "Customer");
 

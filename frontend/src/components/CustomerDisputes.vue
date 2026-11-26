@@ -311,7 +311,7 @@ export default {
     async fetchDisputes() {
       this.loading = true;
       try {
-        const response = await axios.get(`http://127.0.0.1:5000/api/issue/get?customer_id=${this.customerId}`);
+        const response = await axios.get(`${process.env.VUE_APP_API_URL || ""}/api/issue/get?customer_id=${this.customerId}`);
         if (response.status === 200) {
           this.disputes = response.data;
           // Sort: pending first, then resolved
@@ -338,7 +338,7 @@ export default {
       this.successMessage = "";
 
       try {
-        const response = await axios.post('http://127.0.0.1:5000/api/issue/create', {
+        const response = await axios.post((process.env.VUE_APP_API_URL || "") + '/api/issue/create', {
           title: this.newDispute.title,
           description: this.newDispute.description,
           customer_id: this.customerId

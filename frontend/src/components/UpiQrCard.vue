@@ -42,7 +42,7 @@ const qrImage = computed(() => {
 
 onMounted(async () => {
   try {
-    const { data } = await axios.get(`http://127.0.0.1:5000/customer/upi/${customerId}`);
+    const { data } = await axios.get(`${process.env.VUE_APP_API_URL || ""}/customer/upi/${customerId}`);
     upi.value = data;
     emit("loaded", data);
   } catch (e) { failed.value = true; }

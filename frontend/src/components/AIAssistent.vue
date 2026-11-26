@@ -417,7 +417,7 @@ export default {
         if (isSpendingQuery(userMsg.text) && customerId && !isNaN(customerId)) {
           // Use spending coach endpoint
           console.log('Using spending coach endpoint for customer:', customerId)
-          const res = await axios.get(`http://127.0.0.1:5000/api/customer/coach/${customerId}`, {
+          const res = await axios.get(`${process.env.VUE_APP_API_URL || ""}/api/customer/coach/${customerId}`, {
             params: { q: userMsg.text },
             timeout: 300000 // 5 minutes timeout for AI processing
           })
@@ -431,7 +431,7 @@ export default {
         } else {
           // Use general chat endpoint
           console.log('Using general chat endpoint, customerId:', customerId)
-          const res = await axios.post('http://127.0.0.1:5000/api/chat', {
+          const res = await axios.post((process.env.VUE_APP_API_URL || "") + '/api/chat', {
             message: userMsg.text,
             user_id: customerId && !isNaN(customerId) ? customerId : null
           }, {

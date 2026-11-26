@@ -146,7 +146,7 @@ import {
 } from 'lucide-vue-next';
 
 const router = useRouter();
-const BASE = 'http://127.0.0.1:5000';
+const BASE = (process.env.VUE_APP_API_URL || "");
 
 // Dropdown data (falls back to plain ID inputs if the overview call fails)
 const customers = ref([]);

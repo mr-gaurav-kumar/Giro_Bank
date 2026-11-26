@@ -10,9 +10,11 @@ possible. Instead the OTP is shown as plain, selectable text in a big box, and
 the subject starts with the code ("123456 is your GIRO Bank OTP"), which lets
 Gmail on phones show its own "Copy code" button.
 """
+import json
 import os
 import re
 import smtplib
+import urllib.request
 from datetime import datetime
 from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
@@ -141,7 +143,30 @@ def _message_body(title, message, name):
     """
 
 
+def _send_brevo(api_key, to_email, subject, plain, html):
+    """Send through Brevo's HTTPS email API. Used when deployed (e.g. Render's free plan blocks SMTP ports)."""
+    sender = os.getenv("EMAIL_FROM") or os.getenv("EMAIL_USER")
+    # The logo is loaded from the live website (Render sets RENDER_EXTERNAL_URL automatically)
+    site = (os.getenv("PUBLIC_URL") or os.getenv("RENDER_EXTERNAL_URL") or "").rstrip("/")
+    html = html.replace(f"cid:{LOGO_CID}", f"{site}/static/email/logo.png" if site else "")
+    payload = {
+        "sender": {"name": BANK_NAME, "email": sender},
+        "to": [{"email": to_email}],
+        "subject": subject,
+        "textContent": plain,
+        "htmlContent": html,
+    }
+    req = urllib.request.Request(
+        "https://api.brevo.com/v3/smtp/email", data=json.dumps(payload).encode("utf-8"), method="POST",
+        headers={"api-key": api_key, "Content-Type": "application/json", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        r.read()
+
+
 def _send(to_email, subject, plain, html):
+    brevo_key = os.getenv("BREVO_API_KEY")
+    if brevo_key:
+        return _send_brevo(brevo_key, to_email, subject, plain, html)
     server, port, user, password = _smtp_settings()
     if not (server and user and password):
         # Demo mode: no email account in .env, so show the email (and any OTP) in the backend terminal

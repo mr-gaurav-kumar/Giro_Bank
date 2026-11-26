@@ -23,7 +23,7 @@ onMounted(async () => {
   const id = Number(localStorage.getItem("employee_id"));
   if (!id) return;
   try {
-    const res = await fetch("http://127.0.0.1:5000/api/staff/overview");
+    const res = await fetch((process.env.VUE_APP_API_URL || "") + "/api/staff/overview");
     if (!res.ok) return;
     const me = ((await res.json()).employees || []).find((e) => e.id === id);
     if (!me) return;

@@ -5,7 +5,12 @@ import axios from "axios";
 
 const TOKEN = "auth_token";
 const ROLE = "user_role";
-const isBackend = (url) => typeof url === "string" && /:5000(\/|$)/.test(url);
+// Backend address: http://127.0.0.1:5000 locally (.env.development), same website when deployed (.env.production)
+const API_BASE = process.env.VUE_APP_API_URL || "";
+const isBackend = (url) => typeof url === "string" && (
+  /:5000(\/|$)/.test(url) ||
+  (API_BASE ? url.startsWith(API_BASE) : url.startsWith("/") && !url.startsWith("//"))
+);
 
 export const getToken = () => { try { return localStorage.getItem(TOKEN) || ""; } catch (e) { return ""; } };
 export const getRole = () => { try { return localStorage.getItem(ROLE) || ""; } catch (e) { return ""; } };
